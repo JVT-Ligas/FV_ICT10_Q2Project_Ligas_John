@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>OB Montessori - Homepage</title>
+</head>
+<style>
+    body {
+        background-image: url('https://www.bworldonline.com/wp-content/uploads/2022/12/OB-MOntessori-fairview_campus-obmontessori.edu_.ph_.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        padding: 20px;
+        color: white;
+    }
+
+    h1 {
+        font-size: 2.8rem;
+        color: rgb(0, 204, 255);
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 30px;
+        text-shadow: 2px 2px 5px black;
+    }
+
+    .navbar a {
+        color: white;
+        font-weight: 600;
+        margin-right: 20px;
+        text-decoration: none;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+    }
+
+    .navbar {
+        background: rgba(0, 0, 0, 0.75);
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 30px;
+        backdrop-filter: blur(5px);
+        display: flex;
+        align-items: center;
+    }
+
+    .section-box {
+        background: rgba(50, 50, 50, 0.92);
+        border-radius: 15px;
+        padding: 30px;
+        margin: 0 auto 40px;
+        max-width: 1000px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    }
+
+    .image-text-container {
+        display: flex;
+        flex-direction: row;
+        gap: 30px;
+        align-items: flex-start;
+        flex-wrap: nowrap;
+        justify-content: center;
+    }
+
+    .image-text-container img {
+        width: 320px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .description {
+        font-size: 1.1rem;
+        line-height: 1.8;
+    }
+
+    #moreText {
+        display: none;
+    }
+
+    .read-more-btn {
+        margin-top: 15px;
+        background: #0eaa00;
+        color: white;
+        border: none;
+        padding: 10px 25px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        box-shadow: 0 4px 15px rgba(2, 179, 2, 0.781);
+    }
+
+    .read-more-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgb(0, 255, 64);
+    }
+
+    .navbar a:hover {
+        color: rgb(0, 204, 255);
+        transform: scale(1.1);
+        text-shadow: 0 0 10px rgb(0, 204, 255);
+    }
+
+    .description {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        background: rgba(0, 0, 0, 0.55);
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    }
+
+</style>
+<body>
+
+    <nav class="navbar">
+        <div style="display: flex; gap: 20px;">
+            <a href="index.html">Home</a>
+            <a href="gwa.html">Grade Calculator</a>
+            <a href="club.html">Clubs</a>
+        </div>
+        <a href="https://obmontessori.edu.ph/" style="margin-left: auto;">OB MONTESSORI CENTER FAIRVIEW</a>
+    </nav>
+
+    <div class="section-box">
+    
+        <h1>Welcome to OB Montessori FV</h1>
+
+
+        <h2 style="color: rgb(0, 204, 255); text-align:center; margin-bottom:20px;">About Our School</h2>
+
+        <div class="image-text-container">
+            <img src="https://images.squarespace-cdn.com/content/v1/664c7ae50eea9c731b37e817/dd77fda9-d2bd-47aa-9576-830b020639f2/JAR_4005a+%281%29.jpg" alt="OB Montessori Image">
+
+            <div class="description">
+                OB Montessori is a school dedicated to forming competent, compassionate, and conscientious students through the Montessori method.
+                <span id="dots">...</span>
+                <span id="moreText">
+                    Our curriculum focuses on independence, order, and holistic development. Students are encouraged to explore, discover, and learn at their own pace in an environment that nurtures creativity and discipline.
+                    With dedicated educators and a thriving community, OB Montessori continues to uphold its mission of preparing students for life.
+                </span>
+                <br>
+                <button class="read-more-btn" onclick="toggleReadMore()">Read More</button>
+            </div>
+        </div>
+    </div>
+
+<script>
+function toggleReadMore() {
+    let dots = document.getElementById("dots");
+    let moreText = document.getElementById("moreText");
+    let btn = document.querySelector(".read-more-btn");
+
+    if (dots.style.display === "none") {
+        dots.style.display = "inline";
+        moreText.style.display = "none";
+        btn.textContent = "Read More";
+    } else {
+        dots.style.display = "none";
+        moreText.style.display = "inline";
+        btn.textContent = "Read Less";
+    }
+}
+</script>
+
+</body>
+</html>

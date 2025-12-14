@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>School Club Information Page</title>
+</head>
+<style>
+    body {
+        background-image: url(https://obmontessori.orangeapps.ph/landing/obmontessori/images/FV%20Facade.jpg);
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+        color: rgb(0, 204, 255);
+        font-weight: 700;
+        margin-bottom: 30px;
+    }
+
+    #container {
+        background: rgba(85, 83, 83, 0.95);
+        border-radius: 15px;
+        padding: 30px;
+        margin: 0 auto 30px;
+        max-width: 600px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        text-align: center;
+    }
+
+    label {
+        display: block;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #ffffff;
+        margin-bottom: 12px;
+    }
+
+    select {
+        width: 100%;
+        max-width: 300px;
+        padding: 12px 15px;
+        border-radius: 8px;
+        border: 2px solid #1b49c9;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        background-color: white;
+        cursor: pointer;
+    }
+
+    select:hover, select:focus {
+        border-color: #008799;
+        box-shadow: 0 0 8px rgba(102, 126, 234, 0.3);
+        outline: none;
+    }
+
+    .button {
+        background: #0eaa00;
+        color: white;
+        padding: 12px 30px;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 20px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(2, 179, 2, 0.781);
+    }
+
+    .button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgb(0, 255, 64);
+    }
+
+    .button:active {
+        transform: translateY(0);
+    }
+
+    #container2 {
+        background: rgba(31, 30, 30, 0.95);
+        border-radius: 15px;
+        padding: 30px;
+        margin: 30px auto;
+        max-width: 800px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    }
+
+    #output {
+        margin: 0;
+        font-size: 1rem;
+        line-height: 1.8;
+        color: #333;
+        text-align: left;
+        white-space: pre-wrap;
+        word-break: break-word;
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 8px;
+        border-left: 4px solid #667eea;
+    }
+
+    #output:empty::before {
+        content: "Select a club and click 'Show Club Information' to see details.";
+        color: #999;
+        font-style: italic;
+    }
+
+    .navbar a {
+        color: white;
+        font-weight: 600;
+        margin-right: 20px;
+        text-decoration: none;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+    }
+
+    .navbar {
+        background: rgba(0, 0, 0, 0.75);
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 30px;
+        backdrop-filter: blur(5px);
+    }
+
+    .navbar a:hover {
+        color: rgb(0, 204, 255);
+        transform: scale(1.1);
+        text-shadow: 0 0 10px rgb(0, 204, 255);
+    }
+
+</style>
+<body>
+     <nav class="navbar">
+        <div style="display: flex; gap: 20px;">
+            <a href="index.html">Home</a>
+            <a href="gwa.html">Grade Calculator</a>
+            <a href="club.html">Clubs</a>
+        </div>
+        <a href="https://obmontessori.edu.ph/" style="margin-left: auto;">OB MONTESSORI CENTER FAIRVIEW</a>
+    </nav>
+
+    <div id="container">
+        <h1> School Club Information</h1>
+        <label for="Clubs">Choose a school club:</label>
+        <select id="Clubs" name="School Clubs">
+            <option value="">-- Select a Club --</option>
+            <option value="March">Marching Band</option>
+            <option value="Glee">Glee Club</option>
+            <option value="Cocc">COCC</option>
+            <option value="Dance">Dance Club</option>
+            <option value="Social">Social Sciences Club</option>
+            <option value="Math">Math Guild</option>
+        </select>
+        <br>
+        <button class="button" py-click="information">Show Club Information</button>
+    </div>
+
+    <div id="container2">
+        <pre id="output"></pre>
+    </div>
+
+    <script type="py" src="club.py"></script>
+
+</body>
+</html>

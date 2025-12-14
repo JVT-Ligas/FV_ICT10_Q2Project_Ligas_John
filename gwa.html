@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Student Grade Calculator</title>
+</head>
+<style>
+    body {
+        background-image: url('https://images.squarespace-cdn.com/content/v1/664c7ae50eea9c731b37e817/42cc9679-9656-4904-b843-0554ac012475/O.B.+Montessori+Center+Angeles+Campus');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: white;
+        padding: 20px;
+    }
+
+    .navbar a {
+        color: white;
+        font-weight: 600;
+        margin-right: 20px;
+        text-decoration: none;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+    }
+    .navbar {
+        background: rgba(0, 0, 0, 0.75);
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 30px;
+        backdrop-filter: blur(5px);
+        display: flex;
+        align-items: center;
+    }
+
+    .navbar a:hover {
+        color: rgb(0, 204, 255);
+        transform: scale(1.1);
+        text-shadow: 0 0 10px rgb(0, 204, 255);
+    }
+
+    .container {
+        background: rgba(0, 0, 0, 0.75);
+        border-radius: 15px;
+        padding: 30px;
+        max-width: 700px;
+        margin: 50px auto;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    }
+
+    h1 {
+        color: rgb(0, 204, 255);
+        font-weight: 700;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 5px black;
+    }
+
+    input {
+        padding: 10px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        width: 200px;
+        text-align: center;
+    }
+
+    label {
+        font-weight: bold;
+        color: white;
+    }
+
+    .grades {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        margin-top: 10px;
+    }
+
+    .grade-item {
+        display: flex;
+        flex-direction: column;
+        padding: 15px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+    }
+
+    .button {
+        background: #0eaa00;
+        color: white;
+        padding: 12px 25px;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        margin-top: 20px;
+        font-size: 1rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(2, 179, 2, 0.781);
+    }
+
+    .button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgb(0, 255, 64);
+    }
+
+    #student_info, #summary, #output1 {
+        margin-top: 20px;
+        font-size: 1.2rem;
+        font-weight: bold;
+        background: rgba(255, 255, 255, 0.15);
+        padding: 12px;
+        border-radius: 10px;
+    }
+
+    </style>
+</head>
+
+<body>
+     <nav class="navbar">
+        <div style="display: flex; gap: 20px;">
+            <a href="index.html">Home</a>
+            <a href="gwa.html">Grade Calculator</a>
+            <a href="club.html">Clubs</a>
+        </div>
+        <a href="https://obmontessori.edu.ph/" style="margin-left: auto;">OB MONTESSORI CENTER FAIRVIEW</a>
+    </nav>
+
+    <div class="container">
+        <h1>Student Grade Calculator</h1>
+
+        <h3>First Name:</h3>
+        <input type="text" id="fname" placeholder="Enter your name"/>
+
+        <h3>Last Name:</h3>
+        <input type="text" id="lname" placeholder="Enter your last name"/>
+
+        <h3 style="margin-top:20px;">Enter your Grades</h3>
+
+        <div class="grades">
+            <div class="grade-item">
+                <label for="science">Science</label>
+                <input type="number" id="science" placeholder="Science grade" max="100"/>
+            </div>
+
+            <div class="grade-item">
+                <label for="math">Math</label>
+                <input type="number" id="math" placeholder="Math grade" max="100"/>
+            </div>
+
+            <div class="grade-item">
+                <label for="english">English</label>
+                <input type="number" id="english" placeholder="English grade" max="100"/>
+            </div>
+
+            <div class="grade-item">
+                <label for="filipino">Filipino</label>
+                <input type="number" id="filipino" placeholder="Filipino grade" max="100"/>
+            </div>
+
+            <div class="grade-item">
+                <label for="pe">PE</label>
+                <input type="number" id="pe" placeholder="PE grade" max="100"/>
+            </div>
+
+            <div class="grade-item">
+                <label for="ict">ICT</label>
+                <input type="number" id="ict" placeholder="ICT grade" max="100"/>
+            </div>
+        </div>
+
+        <button class="button" py-click="general_weighted_average">Calculate GWA</button>
+
+        <div id="student_info"></div>
+        <div id="summary"></div>
+        <div id="output1"></div>
+    </div>
+
+    <script type="py" src="gwa.py"></script>
+</body>
+</html>
